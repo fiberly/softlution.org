@@ -1,10 +1,415 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Softlutions LLC</title>
-</head>
-<body>
-  <h3>Softlutions LLC</h3>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Softlutions LLC — Software solutions for your needs</title>
+    <meta
+      name="description"
+      content="Softlutions LLC builds custom apps, websites and workflow tools. Tell us what you want to make."
+    >
+
+    <style>
+      :root {
+        --ink: #201e1b;
+        --paper: #fffaf0;
+        --teal: #007575;
+        --aqua: #70d5cd;
+        --mint: #d5faf4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        overscroll-behavior-y: none;
+        scroll-padding-top: 30px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 18px/1.5 "Helvetica Neue", Arial, sans-serif;
+      }
+
+      h1, h2, h3, p {
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 32px;
+        line-height: 1.04;
+        letter-spacing: -0.065em;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(88%, 1300px);
+        margin: 0 auto;
+      }
+
+      header, footer {
+        padding: 12px 0;
+      }
+
+      header {
+        border-bottom: 2px solid;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        gap: 4px;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -1.6px;
+      }
+
+      .logo small {
+        align-self: flex-start;
+        margin-top: 7px;
+        font: 700 10px monospace;
+        letter-spacing: normal;
+      }
+
+      footer {
+        font-size: 15px;
+      }
+
+      /* Introduction */
+      .hero {
+        padding: 28px 0;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: clamp(54px, 7.35vw, 110px);
+        line-height: 0.94;
+        letter-spacing: -0.077em;
+      }
+
+      .mobile-break {
+        display: none;
+      }
+
+      .hero p {
+        max-width: 340px;
+        margin: 16px auto 0;
+        color: #524e46;
+        font-size: 18px;
+      }
+
+      /* Services */
+      .services {
+        padding: 4px 0 24px;
+      }
+
+      .services h2 {
+        margin-bottom: 14px;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .service-card {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        align-content: start;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 20px;
+        background: #fffefa;
+        border: 1px solid #d8d5cd;
+        border-radius: 12px;
+        box-shadow: 0 3px 9px #30281706;
+      }
+
+      .service-card svg {
+        width: 30px;
+        height: 30px;
+        fill: none;
+        stroke: var(--teal);
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .service-card h3 {
+        font-size: clamp(21px, 1.8vw, 28px);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+      }
+
+      .service-card p {
+        grid-column: 1 / -1;
+        color: #504e49;
+        font-size: 16px;
+        line-height: 1.35;
+      }
+
+      @media (hover: hover) {
+        .service-card:hover {
+          border-color: var(--teal);
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .service-card {
+          transition: border-color 0.2s;
+        }
+      }
+
+      /* Contact */
+      .contact {
+        padding: 24px 0;
+        background: var(--aqua);
+        border-block: 2px solid;
+        text-align: center;
+      }
+
+      .contact h2 {
+        margin-bottom: 8px;
+        font-size: clamp(28px, 3vw, 44px);
+      }
+
+      .contact p {
+        font-size: 16px;
+        line-height: 1.35;
+      }
+
+      .email-link {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        width: fit-content;
+        margin: 14px auto 0;
+        padding: 10px 17px;
+        background: var(--ink);
+        color: white;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .email-link:is(:hover, :focus-visible) {
+        background: var(--mint);
+        color: var(--ink);
+      }
+
+      .email-link span {
+        font-size: 23px;
+        line-height: 1;
+      }
+
+      /* Small screens */
+      @media (max-width: 760px) {
+        .logo {
+          font-size: 21px;
+        }
+
+        .logo small {
+          display: none;
+        }
+
+        h1 {
+          font-size: min(12vw, 86px);
+        }
+
+        .mobile-break {
+          display: block;
+        }
+
+        .hero p {
+          max-width: 440px;
+        }
+
+        footer {
+          font-size: 13px;
+        }
+      }
+
+      @media (min-width: 900px) {
+        body, main {
+          display: flex;
+          flex-direction: column;
+        }
+
+        body {
+          min-height: 100svh;
+        }
+
+        main {
+          flex: 1;
+        }
+
+        header, footer {
+          padding: clamp(9px, 1.6vh, 22px) 0;
+        }
+
+        .hero {
+          margin-block: auto;
+          padding: 2vh 0;
+        }
+
+        h1 {
+          font-size: min(7vw, 9vh, 104px);
+        }
+
+        .hero p {
+          max-width: none;
+          margin-top: 1.8vh;
+          font-size: clamp(16px, 2vh, 21px);
+        }
+
+        .services {
+          padding: 0 0 2.4vh;
+        }
+
+        .services h2 {
+          margin-bottom: 1.4vh;
+          font-size: clamp(26px, 3.6vh, 40px);
+        }
+
+        .service-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: clamp(14px, 1.5vw, 24px);
+        }
+
+        .service-card {
+          gap: 14px 12px;
+          padding: clamp(18px, 1.9vw, 30px);
+        }
+
+        .service-card p {
+          font-size: clamp(15px, 1.2vw, 17px);
+          line-height: 1.5;
+        }
+
+        .contact {
+          padding: 2.4vh 0;
+          text-align: left;
+        }
+
+        .contact .container {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          column-gap: 28px;
+        }
+
+        .email-link {
+          grid-column: 2;
+          grid-row: 1 / 3;
+          margin: 0;
+        }
+      }
+
+      @media (min-width: 900px) and (max-height: 740px) {
+        h1 {
+          font-size: min(6vw, 8.5vh);
+        }
+
+        h1 br {
+          display: none;
+        }
+
+        .service-card {
+          padding-block: 14px;
+          row-gap: 10px;
+        }
+
+        .contact {
+          padding: 12px 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="container" id="top">
+      <a class="logo" href="#top">Softlutions<small>LLC</small></a>
+    </header>
+
+    <main>
+      <div class="container hero">
+        <h1>Software<br class="mobile-break"> solutions<br> for your needs.</h1>
+        <p>We build custom apps, websites and tools that make everyday work a little easier.</p>
+      </div>
+
+      <section class="container services" id="services">
+        <h2>What we build</h2>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="5.5" y="2" width="13" height="20" rx="3" />
+              <path d="M10 18.5h4" />
+            </svg>
+            <h3>Mobile apps</h3>
+            <p>
+              From workout trackers to apps that help you track your net worth,
+              we build practical tools that solve everyday problems.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M2 9h20M9 9v11" />
+            </svg>
+            <h3>Websites</h3>
+            <p>
+              We design and build custom websites for you or your organization,
+              tailored to your style and goals.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+            </svg>
+            <h3>Custom tools</h3>
+            <p>
+              We build custom programs and scripts that automate repetitive tasks
+              and fit the way you or your organization work.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="container">
+          <h2>What’s on your mind?</h2>
+          <p>
+            Have an idea you’d like us to build for you or your organization?
+            Let’s talk it through.
+          </p>
+          <a class="email-link" href="mailto:contact@softlution.org?subject=Project%20inquiry">
+            contact@softlution.org <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      © <span id="copyright-year"></span> Softlutions LLC
+    </footer>
+
+    <script>
+      const copyrightYear = document.getElementById("copyright-year");
+      copyrightYear.textContent = new Date().getFullYear();
+    </script>
+  </body>
 </html>
